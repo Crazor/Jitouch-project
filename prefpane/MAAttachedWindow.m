@@ -1,9 +1,26 @@
-//
-//  MAAttachedWindow.m
-//
-//  Created by Matt Gemmell on 27/09/2007.
-//  Copyright 2007 Magic Aubergine.
-//
+/*
+ * This file is part of Jitouch.
+ *
+ * Copyright 2007 Magic Aubergine
+ *
+ * MAAttachedWindow was written by Matt Gemmell (Magic Aubergine) and
+ * originally published under his own BSD-style license. To avoid any doubt
+ * about compatibility with the GPL, he agreed to relicense it under
+ * GPL-3.0-or-later for inclusion in Jitouch, in an e-mail to the Jitouch
+ * maintainers dated 27 April 2021.
+ *
+ * Jitouch is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * Jitouch is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * Jitouch. If not, see <https://www.gnu.org/licenses/>.
+ */
 
 #import "MAAttachedWindow.h"
 
