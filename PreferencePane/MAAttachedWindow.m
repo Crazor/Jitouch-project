@@ -2,6 +2,7 @@
  * This file is part of Jitouch.
  *
  * Copyright 2007 Magic Aubergine
+ * Copyright 2021 Aaron Kollasch
  *
  * MAAttachedWindow was written by Matt Gemmell (Magic Aubergine) and
  * originally published under his own BSD-style license. To avoid any doubt
@@ -337,24 +338,14 @@
 
 - (NSColor *)_backgroundColorPatternImage
 {
-    NSImage *bg = [[NSImage alloc] initWithSize:[self frame].size];
-    NSRect bgRect = NSZeroRect;
-    bgRect.size = [bg size];
-
-    [bg lockFocus];
-    NSBezierPath *bgPath = [self _backgroundPath];
-    [NSGraphicsContext saveGraphicsState];
-    [bgPath addClip];
-
-    // Draw background.
-    [_MABackgroundColor set];
-    [bgPath fill];
-    //[bgPath stroke];
-
-    [NSGraphicsContext restoreGraphicsState];
-    [bg unlockFocus];
-
-    return [NSColor colorWithPatternImage:bg];
+    // TODO: Consider restoring old visual style
+    // using imageWithSize:flipped:drawingHandler e.g.:
+    /*
+    NSImage *bg = [NSImage imageWithSize:[self frame].size
+                                 flipped:NO
+                          drawingHandler:???];
+    */
+    return [NSColor lightGrayColor];  // Return static color for now.
 }
 
 
