@@ -51,11 +51,36 @@ To build or modify Jitouch, please install the necessary prerequisites and then 
 4. Or compile from the shell:
     ```bash
     make build
-    ````
-5. Install and run:
-    ```bash
-    open DerivedData/Build/Products/Debug/Jitouch.prefPane
     ```
+5. Run it:
+    ```bash
+    make run
+    ```
+    Then allow **Jitouch Debug** in System Settings → Privacy & Security → Accessibility.
+
+### Code signing for development
+
+Jitouch needs the Accessibility permission, and macOS ties that permission to the app's code signature. Without any setup, Debug builds are signed ad-hoc. An ad-hoc signature changes with every build, so macOS forgets the permission after each rebuild, and the gesture engine silently gets no events.
+
+To keep the permission across builds, sign with a stable identity:
+
+1. Get a signing certificate. Either one works:
+    - **Apple Development** (recommended): add your Apple ID in Xcode → Settings → Accounts and click *Manage Certificates… → +  → Apple Development*. A free Apple ID is enough. Look up your team ID (the `OU=` value):
+        ```bash
+        security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+        ```
+    - **Self-signed**: in Keychain Access, choose *Certificate Assistant → Create a Certificate…*, set *Certificate Type* to *Code Signing*, and name it, e.g. `Jitouch Development`.
+2. Create your local, gitignored signing config:
+    ```bash
+    cp Config/Local.xcconfig.example Config/Local.xcconfig
+    ```
+    Edit it and keep the option that matches your certificate.
+3. Build as usual (Xcode or `make build`), then grant Accessibility once. It survives rebuilds from now on. Check the signature with:
+    ```bash
+    codesign -dv "DerivedData/Build/Products/Debug/Jitouch Debug.app" 2>&1 | grep -E "Identifier|Authority"
+    ```
+
+Debug builds use their own bundle ID, `app.jitouch.Jitouch.debug`, and are named `Jitouch Debug.app`. They have their own Accessibility entry and their own preferences (`~/Library/Preferences/app.jitouch.Jitouch.debug.plist`), so they never interfere with an installed release of Jitouch. Quit one before running the other, though, or both will react to the same gestures. To start over with the permission, run `make reset`.
 
 ## Contributing
 

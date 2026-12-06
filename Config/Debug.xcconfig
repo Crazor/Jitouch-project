@@ -1,0 +1,21 @@
+// Debug build settings for the Application target.
+//
+// Debug builds use their own bundle ID, so they never share an Accessibility
+// permission, preferences or login item with an installed release build.
+//
+// macOS ties the Accessibility permission to the app's code signature. Ad-hoc
+// signatures ("-") change with every build, so the permission is lost after
+// each rebuild. To keep it, sign with a stable identity: copy
+// Local.xcconfig.example to Local.xcconfig (gitignored) and fill it in.
+// See "Code signing for development" in README.md.
+
+// The name is what Finder and System Settings (e.g. the Accessibility list) show.
+PRODUCT_NAME = Jitouch Debug
+PRODUCT_BUNDLE_IDENTIFIER = app.jitouch.Jitouch.debug
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+
+#include? "Local.xcconfig"

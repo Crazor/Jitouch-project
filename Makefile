@@ -1,39 +1,43 @@
-.PHONY: all build dist edit clean run reset find
-APP = DerivedData/Build/Products/Debug/Jitouch.app
+.PHONY: all build release dist edit clean run reset find log
+XCODEBUILD = xcodebuild -workspace Jitouch.xcworkspace -scheme Application -derivedDataPath DerivedData
+APP = DerivedData/Build/Products/Debug/Jitouch Debug.app
 DMG = Jitouch.dmg
 
-all: $(DMG)
+all: dist
 
-build: $(APP)
+# Debug build: "Jitouch Debug.app", bundle ID app.jitouch.Jitouch.debug.
+# Signing is configured in Config/Local.xcconfig, see README.md.
+build:
+	@$(XCODEBUILD) -configuration Debug build
 
-dist: $(DMG)
+# Release build: "Jitouch.app", bundle ID app.jitouch.Jitouch.
+release:
+	@$(XCODEBUILD) -configuration Release build
 
-deps: 
+dist: release
+	@rm -f $(DMG)
+	@npm exec -y appdmg appdmg.json $(DMG)
+
+deps:
 	pod install
 
 edit: deps
 	open Jitouch.xcworkspace
 
 clean:
-	@rm -f Jitouch.dmg
-	@xcodebuild clean -workspace Jitouch.xcworkspace -scheme Application -derivedDataPath DerivedData
+	@rm -f $(DMG)
+	@$(XCODEBUILD) -configuration Debug clean
+	@$(XCODEBUILD) -configuration Release clean
 
-run: $(APP)
-	open $(APP)
-	make log
+run: build
+	open "$(APP)"
+	$(MAKE) log
 
 reset:
-	killall Jitouch ; tccutil reset All app.jitouch.Jitouch
+	killall "Jitouch Debug" ; tccutil reset Accessibility app.jitouch.Jitouch.debug
 
 find:
 	mdfind "kMDItemCFBundleIdentifier == *Jitouch*"
 
 log:
-	log stream --predicate 'sender contains "Jitouch"' --style compact
-
-$(APP):
-	@xcodebuild build -workspace Jitouch.xcworkspace -scheme Application -derivedDataPath DerivedData
-
-$(DMG): $(APP)
-	@npm exec -y appdmg appdmg.json Jitouch.dmg
-
+	/usr/bin/log stream --info --predicate 'subsystem BEGINSWITH "app.jitouch.Jitouch"' --style compact

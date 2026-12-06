@@ -21,7 +21,8 @@
 
 #define kCurrentRevision 26
 #define kAcceptableOldestRevision 13
-#define appID CFSTR("app.jitouch.Jitouch")
+// Preferences domain: the bundle ID, so Debug builds keep their own settings.
+#define appID ((__bridge CFStringRef)[[NSBundle mainBundle] bundleIdentifier])
 
 @class TrackpadTab, MagicMouseTab, RecognitionTab;
 

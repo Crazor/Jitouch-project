@@ -1,0 +1,15 @@
+// Local signing settings for Debug builds.
+// Copy this file to Config/Local.xcconfig (gitignored) and pick ONE option.
+// See "Code signing for development" in README.md.
+
+// Option A: Apple Development certificate. A free Apple ID added in
+// Xcode > Settings > Accounts is enough. Find your team ID with:
+//   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+// (the OU= field).
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Option B: self-signed certificate created in Keychain Access
+// (Certificate Assistant > Create a Certificate…, type "Code Signing").
+// CODE_SIGN_IDENTITY = Jitouch Development
+// DEVELOPMENT_TEAM =

@@ -14,3 +14,5 @@ Jitouch.dmg
 DerivedData/
 Jitouch.dmg
 
+# Local signing settings, see Config/Local.xcconfig.example
+Config/Local.xcconfig

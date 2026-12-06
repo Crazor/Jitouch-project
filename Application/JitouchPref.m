@@ -146,7 +146,6 @@ static CGEventRef CGEventCallback(CGEventTapProxy proxy, CGEventType type, CGEve
 
 - (NSData *)generateJitouchLaunchAgent:(NSError**)error {
     if (error) { *error = nil; }
-    NSString *pathToUs = [[NSBundle mainBundle] bundlePath];
     NSString *plistPath = [[NSBundle mainBundle]
                            pathForResource:@"app.jitouch.Jitouch" ofType:@"plist"];
     // TODO: throw error when plist is not in the bundle
@@ -163,9 +162,7 @@ static CGEventRef CGEventCallback(CGEventTapProxy proxy, CGEventType type, CGEve
         return launchAgentXML;
     }
 
-    NSString *jitouchPath = [NSString
-                             stringWithFormat:@"%@/Contents/MacOS/Jitouch",
-                             pathToUs];
+    NSString *jitouchPath = [[NSBundle mainBundle] executablePath];
     launchAgent[@"Program"] = jitouchPath;
     launchAgent[@"StandardErrorPath"] = [NSString stringWithFormat:@"%@/Library/Logs/app.jitouch.Jitouch.log", home];
     launchAgentXML = [NSPropertyListSerialization
