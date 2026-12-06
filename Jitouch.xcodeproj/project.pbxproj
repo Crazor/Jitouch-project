@@ -14,7 +14,6 @@
 		F366576D2781C3B4008ABF6B /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F36657682781C2F1008ABF6B /* Cocoa.framework */; };
 		F366576E2781C3B4008ABF6B /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F366576B2781C2F2008ABF6B /* IOKit.framework */; platformFilters = (maccatalyst, macos, ); };
 		F366576F2781C3B4008ABF6B /* MultitouchSupport.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F366576A2781C2F2008ABF6B /* MultitouchSupport.framework */; platformFilters = (maccatalyst, macos, ); };
-		F366578C2781C847008ABF6B /* instructions.html in Resources */ = {isa = PBXBuildFile; fileRef = F36657762781C847008ABF6B /* instructions.html */; };
 		F36657A52781C854008ABF6B /* GestureTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = F366578D2781C854008ABF6B /* GestureTableView.m */; };
 		F36657A62781C854008ABF6B /* JitouchPref.m in Sources */ = {isa = PBXBuildFile; fileRef = F366578E2781C854008ABF6B /* JitouchPref.m */; };
 		F36657A72781C854008ABF6B /* MagicMouseTab.m in Sources */ = {isa = PBXBuildFile; fileRef = F366578F2781C854008ABF6B /* MagicMouseTab.m */; };
@@ -62,7 +61,6 @@
 		F36657732781C847008ABF6B /* Gesture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Gesture.h; path = Application/Gesture.h; sourceTree = "<group>"; };
 		F36657742781C847008ABF6B /* MagicMouseTab.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MagicMouseTab.h; path = Application/MagicMouseTab.h; sourceTree = "<group>"; };
 		F36657752781C847008ABF6B /* KeyTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = KeyTextView.h; path = Application/KeyTextView.h; sourceTree = "<group>"; };
-		F36657762781C847008ABF6B /* instructions.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; name = instructions.html; path = Application/instructions.html; sourceTree = "<group>"; };
 		F36657772781C847008ABF6B /* GestureView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GestureView.h; path = Application/GestureView.h; sourceTree = "<group>"; };
 		F36657782781C847008ABF6B /* GestureWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GestureWindow.h; path = Application/GestureWindow.h; sourceTree = "<group>"; };
 		F36657792781C847008ABF6B /* TrackpadTab.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TrackpadTab.h; path = Application/TrackpadTab.h; sourceTree = "<group>"; };
@@ -78,7 +76,6 @@
 		F36657832781C847008ABF6B /* AutoSetDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AutoSetDelegate.h; path = Application/AutoSetDelegate.h; sourceTree = "<group>"; };
 		F36657842781C847008ABF6B /* CursorView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CursorView.h; path = Application/CursorView.h; sourceTree = "<group>"; };
 		F36657852781C847008ABF6B /* CommandTableView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CommandTableView.h; path = Application/CommandTableView.h; sourceTree = "<group>"; };
-		F36657862781C847008ABF6B /* SystemEvents.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SystemEvents.h; path = Application/SystemEvents.h; sourceTree = "<group>"; };
 		F36657872781C847008ABF6B /* GestureTableView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GestureTableView.h; path = Application/GestureTableView.h; sourceTree = "<group>"; };
 		F36657882781C847008ABF6B /* MAAttachedWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MAAttachedWindow.h; path = Application/MAAttachedWindow.h; sourceTree = "<group>"; };
 		F36657892781C847008ABF6B /* KeyTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = KeyTextField.h; path = Application/KeyTextField.h; sourceTree = "<group>"; };
@@ -111,7 +108,6 @@
 		F37F272A2641BD8D000A9093 /* Jitouch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jitouch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F37F27422641BDE4000A9093 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Media.xcassets; path = Application/Media.xcassets; sourceTree = "<group>"; };
 		F37F27672641BE16000A9093 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Application/Info.plist; sourceTree = "<group>"; };
-		F37F27682641BE16000A9093 /* instructions.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; name = instructions.html; path = Application/instructions.html; sourceTree = "<group>"; };
 		F37F276B2641BE16000A9093 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Application/Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		F37F276C2641BE16000A9093 /* JitouchIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = JitouchIcon.icns; path = Application/JitouchIcon.icns; sourceTree = "<group>"; };
 		F37F27792641BE25000A9093 /* ScriptingBridge.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScriptingBridge.framework; path = System/Library/Frameworks/ScriptingBridge.framework; sourceTree = SDKROOT; };
@@ -234,7 +230,6 @@
 				F36657922781C854008ABF6B /* Settings.m */,
 				F36657802781C847008ABF6B /* SizeHistory.h */,
 				F366579E2781C854008ABF6B /* SizeHistory.m */,
-				F36657862781C847008ABF6B /* SystemEvents.h */,
 				F36657792781C847008ABF6B /* TrackpadTab.h */,
 				F36657952781C854008ABF6B /* TrackpadTab.m */,
 			);
@@ -244,10 +239,8 @@
 		F37F27662641BE0A000A9093 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				F36657762781C847008ABF6B /* instructions.html */,
 				F333EA07265A6F6500DC5690 /* app.jitouch.Jitouch.plist */,
 				F37F27672641BE16000A9093 /* Info.plist */,
-				F37F27682641BE16000A9093 /* instructions.html */,
 				F37F276C2641BE16000A9093 /* JitouchIcon.icns */,
 				F37F276A2641BE16000A9093 /* MainMenu.xib */,
 				F36657BD2783591F008ABF6B /* Preferences.xib */,
@@ -328,7 +321,6 @@
 			files = (
 				F32D0F7B27FC6EBF00F6B9A2 /* app.jitouch.Jitouch.plist in Resources */,
 				F37F27712641BE16000A9093 /* JitouchIcon.icns in Resources */,
-				F366578C2781C847008ABF6B /* instructions.html in Resources */,
 				F37F27432641BDE4000A9093 /* Media.xcassets in Resources */,
 				F37F27702641BE16000A9093 /* MainMenu.xib in Resources */,
 				F36657BF2783591F008ABF6B /* Preferences.xib in Resources */,

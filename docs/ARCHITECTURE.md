@@ -40,5 +40,3 @@ The app is a regular app while the settings window is open, so it appears in the
 ## Build and identities
 
 `make build` builds the Debug app, `make release` the Release app, and `make dist` packages the Release app into a DMG with `appdmg` (npm). Debug builds are named `Jitouch Debug.app` and use the bundle ID `app.jitouch.Jitouch.debug`, so they never share permissions or settings with a release. Signing for development is described in the [README](../README.md#code-signing-for-development), and the signing identities in [ADR 0001](adr/0001-code-signing-identities.md).
-
-`SystemEvents.h` is a generated Scripting Bridge header for the System Events app. Nothing uses it at the moment.
