@@ -2133,11 +2133,11 @@ static int trackpadCallback(MTDeviceRef device, Finger *data, int nFingers, doub
             }
         }
 
-        if (DEBUG) {
-            for (int i = 0; i < nFingers; i++) {
-                DDLogDebug(@"MTTouch %d %d %f %f", data[i].identifier, data[i].state, data[i].px, data[i].py);
-            }
+#ifdef DEBUG
+        for (int i = 0; i < nFingers; i++) {
+            DDLogDebug(@"MTTouch %d %d %f %f", data[i].identifier, data[i].state, data[i].px, data[i].py);
         }
+#endif
 
         if (enHanded)
             for (int i = 0; i < nFingers; i++)
