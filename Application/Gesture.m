@@ -33,6 +33,7 @@
 #import "GestureWindow.h"
 #import "SizeHistory.h"
 #import "KeyUtility.h"
+#import "TouchVisualizer.h"
 
 #define TRACKPAD 0
 #define MAGICMOUSE 1
@@ -123,8 +124,14 @@ void MTDeviceRelease(MTDeviceRef);
 bool MTDeviceIsRunning(MTDeviceRef);
 void MTDeviceGetFamilyID(MTDeviceRef, int*);
 OSStatus MTDeviceGetDeviceID(MTDeviceRef, uint64_t*) __attribute__ ((weak_import));    // no 10.5
+OSStatus MTDeviceGetSensorSurfaceDimensions(MTDeviceRef, int*, int*) __attribute__ ((weak_import)); // 1/100 mm
+
 
 void CoreDockSendNotification(NSString *notificationName);
+
+#ifdef DEBUG
+static void visualizeFrame(MTDeviceRef device, const Finger *data, int nFingers, double timestamp, int frame);
+#endif
 
 static AXUIElementRef systemWideElement = NULL;
 
@@ -2015,6 +2022,9 @@ static void gestureTrackpadAutoScroll(const Finger *data, int nFingers, double t
 
 static int trackpadCallback(MTDeviceRef device, Finger *data, int nFingers, double timestamp, int frame) {
     DDLogDebug(@"TrackpadCallback %p", device);
+#ifdef DEBUG
+    visualizeFrame(device, data, nFingers, timestamp, frame);
+#endif
     trackpadNFingers = nFingers;
     if (nFingers == 2) {
         twoFingersDistance = lenSqrF(data, 0, 1);
@@ -2742,6 +2752,9 @@ static int gestureMagicMouseOneFixOneTap(const Finger *data, int nFingers, doubl
 
 static int magicMouseCallback(MTDeviceRef device, Finger *data, int nFingers, double timestamp, int frame) {
     int ignore = 0;
+#ifdef DEBUG
+    visualizeFrame(device, data, nFingers, timestamp, frame);
+#endif
     
     if (!enAll || !enMMAll) {
         turnOffMagicMouse();
@@ -2789,6 +2802,80 @@ static int magicMouseCallback(MTDeviceRef device, Finger *data, int nFingers, do
 
 
 
+#pragma mark - Device Attach/Detach
+
+#ifdef DEBUG
+static void visualizeFrame(MTDeviceRef device, const Finger *data, int nFingers, double timestamp, int frame) {
+    TouchVisualizer *visualizer = [TouchVisualizer shared];
+    if (!visualizer.active)
+        return;
+    TVContact contacts[nFingers > 0 ? nFingers : 1];
+    for (int i = 0; i < nFingers; i++) {
+        contacts[i] = (TVContact){
+            .identifier = data[i].identifier,
+            .state = (int)data[i].state,
+            .x = data[i].normalized.pos.x, .y = data[i].normalized.pos.y,
+            .vx = data[i].normalized.vel.x, .vy = data[i].normalized.vel.y,
+            .size = data[i].size,
+            .angle = data[i].angle, .majorAxis = data[i].majorAxis, .minorAxis = data[i].minorAxis,
+            .density = data[i].zDensity,
+        };
+    }
+    uint64_t deviceID = 0;
+    MTDeviceGetDeviceID(device, &deviceID);
+    [visualizer updateDevice:deviceID contacts:contacts count:nFingers timestamp:timestamp frame:frame];
+}
+
+static void registerWithVisualizer(MTDeviceRef device, int familyID, uint64_t deviceID) {
+    NSSize surface = NSZeroSize;
+    if (MTDeviceGetSensorSurfaceDimensions) {
+        int w = 0, h = 0;
+        if (MTDeviceGetSensorSurfaceDimensions(device, &w, &h) == 0)
+            surface = NSMakeSize(w / 100.0, h / 100.0);
+    }
+    NSString *name;
+    if (familyIsBuiltinTrackpad(familyID))
+        name = @"Built-in trackpad";
+    else if (familyIsMagicMouse(familyID))
+        name = @"Magic Mouse";
+    else if (familyIsMagicTrackpad(familyID))
+        name = @"Magic Trackpad";
+    else
+        name = @"Unknown trackpad";
+    [[TouchVisualizer shared] registerDevice:deviceID name:name familyID:familyID surfaceSize:surface];
+}
+#endif
+
+// Registers the callback that matches the device's family and starts it.
+// Returns NO for devices Jitouch does not handle.
+static bool attachDevice(MTDeviceRef device, int familyID, uint64_t deviceID) {
+    MTContactCallbackFunction callback = NULL;
+    if (familyIsMagicMouse(familyID)) {
+        callback = magicMouseCallback;
+    } else if (familyID >= MINFAMILYID) { // built-in, Magic Trackpad, or unknown ID assumed to be a trackpad
+        callback = trackpadCallback;
+    }
+    if (callback == NULL)
+        return false;
+
+    MTRegisterContactFrameCallback(device, callback);
+    MTDeviceStart(device, 0);
+#ifdef DEBUG
+    registerWithVisualizer(device, familyID, deviceID);
+#endif
+    return true;
+}
+
+static void detachDevice(MTDeviceRef device, int familyID) {
+    if (familyID < MINFAMILYID)
+        return;
+    MTUnregisterContactFrameCallback(device, trackpadCallback);
+    MTUnregisterContactFrameCallback(device, magicMouseCallback);
+    MTDeviceStop(device);
+}
+
+
+
 #pragma mark - Hardware Add/Remove Notifications
 
 - (void)addMultitouchDevice:(NSTimer*)theTimer {
@@ -2819,11 +2906,7 @@ static int magicMouseCallback(MTDeviceRef device, Finger *data, int nFingers, do
             if (deviceID == newDeviceMultitouchID) {
                 if (MTDeviceIsRunning(device)) {
                     DDLogVerbose(@"Stop device %li %"PRIu64" family %d (%s)", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
-                    if (familyID >= MINFAMILYID) {
-                        MTUnregisterContactFrameCallback(device, trackpadCallback);
-                        MTUnregisterContactFrameCallback(device, magicMouseCallback);
-                        MTDeviceStop(device);
-                    }
+                    detachDevice(device, familyID);
                     DDLogVerbose(@"Device %li %"PRIu64" family %d is %s", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
                 }
                 oldIndex = i;
@@ -2835,22 +2918,10 @@ static int magicMouseCallback(MTDeviceRef device, Finger *data, int nFingers, do
         }
 
         DDLogVerbose(@"Start device %li %"PRIu64", family %d (%s)", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
-        if (familyIsBuiltinTrackpad(familyID)) {
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyIsMagicMouse(familyID)) {
-            MTRegisterContactFrameCallback(device, magicMouseCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyIsMagicTrackpad(familyID)) {
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyID >= MINFAMILYID) { // Unknown ID. Assume it's a trackpad.
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        }
+        bool attached = attachDevice(device, familyID, deviceID);
         DDLogVerbose(@"Device %li %"PRIu64" family %d is %s", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
 
-        if (familyID >= MINFAMILYID) {
+        if (attached) {
             found = YES;
             CFArrayAppendValue(deviceList, device);
         }
@@ -3242,19 +3313,7 @@ CFMutableArrayRef deviceList;
                 uint64_t deviceID = 0;
                 MTDeviceGetDeviceID(device, &deviceID);
                 DDLogVerbose(@"Start device %li %"PRIu64" family %d (%s)", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
-                if (familyIsBuiltinTrackpad(familyID)) {
-                    MTRegisterContactFrameCallback(device, trackpadCallback);
-                    MTDeviceStart(device, 0);
-                } else if (familyIsMagicMouse(familyID)) {
-                    MTRegisterContactFrameCallback(device, magicMouseCallback);
-                    MTDeviceStart(device, 0);
-                } else if (familyIsMagicTrackpad(familyID)) {
-                    MTRegisterContactFrameCallback(device, trackpadCallback);
-                    MTDeviceStart(device, 0);
-                } else if (familyID >= MINFAMILYID) { // Unknown ID. Assume it's a trackpad.
-                    MTRegisterContactFrameCallback(device, trackpadCallback);
-                    MTDeviceStart(device, 0);
-                }
+                attachDevice(device, familyID, deviceID);
                 DDLogVerbose(@"Device %li %"PRIu64" family %d is %s", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
             }
             //CFRelease((CFMutableArrayRef)deviceList); // DO NOT release. It'll crash.
@@ -3316,11 +3375,7 @@ CFMutableArrayRef deviceList;
         uint64_t deviceID = 0;
         MTDeviceGetDeviceID(device, &deviceID);
         DDLogVerbose(@"Stop device %li %"PRIu64" family %d (%s)", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
-        if (familyID >= MINFAMILYID) {
-            MTUnregisterContactFrameCallback(device, trackpadCallback);
-            MTUnregisterContactFrameCallback(device, magicMouseCallback);
-            MTDeviceStop(device);
-        }
+        detachDevice(device, familyID);
         DDLogVerbose(@"Device %li %"PRIu64" family %d is %s", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
     }
     CFRelease(deviceList);
@@ -3333,19 +3388,7 @@ CFMutableArrayRef deviceList;
         uint64_t deviceID = 0;
         MTDeviceGetDeviceID(device, &deviceID);
         DDLogVerbose(@"Start device %li %"PRIu64", family %d (%s)", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
-        if (familyIsBuiltinTrackpad(familyID)) {
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyIsMagicMouse(familyID)) {
-            MTRegisterContactFrameCallback(device, magicMouseCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyIsMagicTrackpad(familyID)) {
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        } else if (familyID >= MINFAMILYID) { // Unknown ID. Assume it's a trackpad.
-            MTRegisterContactFrameCallback(device, trackpadCallback);
-            MTDeviceStart(device, 0);
-        }
+        attachDevice(device, familyID, deviceID);
         DDLogVerbose(@"Device %li %"PRIu64" family %d is %s", (long)i, deviceID, familyID, (MTDeviceIsRunning(device)) ? "running" : "not running");
     }
 }

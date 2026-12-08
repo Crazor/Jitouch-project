@@ -24,6 +24,7 @@
 #import "Settings.h"
 #import "Gesture.h"
 #import "CursorWindow.h"
+#import "TouchVisualizer.h"
 #import <Carbon/Carbon.h>
 #import <CoreFoundation/CFPreferences.h>
 
@@ -52,6 +53,9 @@ CGKeyCode keyMap[128]; // for dvorak support
     [theMenu insertItemWithTitle:@"Open Preferences..." action:@selector(preferences:) keyEquivalent:@"" atIndex:1];
     [theMenu insertItem:[NSMenuItem separatorItem] atIndex:2];
     [theMenu insertItemWithTitle:@"Quit Jitouch" action:@selector(quit:) keyEquivalent:@"" atIndex:3];
+#ifdef DEBUG
+    [theMenu insertItemWithTitle:@"Show Touch Visualizer" action:@selector(showTouchVisualizer:) keyEquivalent:@"" atIndex:2];
+#endif
 
     NSStatusBar *bar = [NSStatusBar systemStatusBar];
     theItem = [bar statusItemWithLength:NSVariableStatusItemLength];
@@ -82,6 +86,12 @@ CGKeyCode keyMap[128]; // for dvorak support
     [NSApp activateIgnoringOtherApps:YES];
 }
 
+
+#ifdef DEBUG
+- (void)showTouchVisualizer:(id)sender {
+    [[TouchVisualizer shared] showWindow];
+}
+#endif
 
 - (void)quit:(id)sender {
     [preferencesWindowController unloadJitouchLaunchAgents];

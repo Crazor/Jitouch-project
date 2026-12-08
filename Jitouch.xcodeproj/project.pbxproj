@@ -24,6 +24,7 @@
 		F36657AC2781C854008ABF6B /* CursorView.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657942781C854008ABF6B /* CursorView.m */; };
 		F36657AD2781C854008ABF6B /* TrackpadTab.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657952781C854008ABF6B /* TrackpadTab.m */; };
 		F36657AE2781C854008ABF6B /* Gesture.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657962781C854008ABF6B /* Gesture.m */; };
+		A1B2C3D4E5F60718293A4B01 /* TouchVisualizer.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* TouchVisualizer.m */; };
 		F36657AF2781C854008ABF6B /* CommandTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657972781C854008ABF6B /* CommandTableView.m */; };
 		F36657B02781C854008ABF6B /* GestureView.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657982781C854008ABF6B /* GestureView.m */; };
 		F36657B12781C854008ABF6B /* ImageAndTextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = F36657992781C854008ABF6B /* ImageAndTextCell.m */; };
@@ -90,6 +91,8 @@
 		F36657942781C854008ABF6B /* CursorView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = CursorView.m; path = Application/CursorView.m; sourceTree = "<group>"; };
 		F36657952781C854008ABF6B /* TrackpadTab.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TrackpadTab.m; path = Application/TrackpadTab.m; sourceTree = "<group>"; };
 		F36657962781C854008ABF6B /* Gesture.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = Gesture.m; path = Application/Gesture.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B02 /* TouchVisualizer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TouchVisualizer.m; path = Application/TouchVisualizer.m; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B03 /* TouchVisualizer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TouchVisualizer.h; path = Application/TouchVisualizer.h; sourceTree = "<group>"; };
 		F36657972781C854008ABF6B /* CommandTableView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = CommandTableView.m; path = Application/CommandTableView.m; sourceTree = "<group>"; };
 		F36657982781C854008ABF6B /* GestureView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GestureView.m; path = Application/GestureView.m; sourceTree = "<group>"; };
 		F36657992781C854008ABF6B /* ImageAndTextCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ImageAndTextCell.m; path = Application/ImageAndTextCell.m; sourceTree = "<group>"; };
@@ -195,6 +198,8 @@
 				F36657912781C854008ABF6B /* CursorWindow.m */,
 				F36657732781C847008ABF6B /* Gesture.h */,
 				F36657962781C854008ABF6B /* Gesture.m */,
+				A1B2C3D4E5F60718293A4B03 /* TouchVisualizer.h */,
+				A1B2C3D4E5F60718293A4B02 /* TouchVisualizer.m */,
 				F366577D2781C847008ABF6B /* GesturePreviewView.h */,
 				F366579A2781C854008ABF6B /* GesturePreviewView.m */,
 				F36657872781C847008ABF6B /* GestureTableView.h */,
@@ -389,6 +394,7 @@
 				F36657BC2781C854008ABF6B /* JitouchAppDelegate.m in Sources */,
 				F36657B32781C854008ABF6B /* MAAttachedWindow.m in Sources */,
 				F36657AE2781C854008ABF6B /* Gesture.m in Sources */,
+				A1B2C3D4E5F60718293A4B01 /* TouchVisualizer.m in Sources */,
 				F36657B72781C854008ABF6B /* ApplicationButton.m in Sources */,
 				F36657B12781C854008ABF6B /* ImageAndTextCell.m in Sources */,
 				F36657B02781C854008ABF6B /* GestureView.m in Sources */,
