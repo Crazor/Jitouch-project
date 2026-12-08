@@ -47,6 +47,7 @@ static const int builtinTrackpadFamilyIDs[] = {
     104,
     105, // macbook with touch bar, m1 pro mbp
     113, // m2 mbp with touch bar
+    137, // mbp with PROLED XDR display (m5 pro/max, 2026)
 };
 static const int magicMouseFamilyIDs[] = {
     112, // magic mouse & magic mouse 2
