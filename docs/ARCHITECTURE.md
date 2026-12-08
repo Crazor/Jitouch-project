@@ -10,7 +10,7 @@ Jitouch used to ship as a System Preferences pane with a separate helper app. It
 
 - [Application/](../Application/): all source code, XIBs, assets, `Info.plist` and entitlements
 - [Config/](../Config/): build settings (`Debug.xcconfig`, and the gitignored `Local.xcconfig` for local signing)
-- [docs/](.): this document, [GESTURES.md](GESTURES.md) and the architecture decision records in [adr/](adr/)
+- [docs/](.): this document, [GESTURES.md](GESTURES.md), [TOUCHSCREEN.md](TOUCHSCREEN.md) (why the PROLED XDR touchscreen is not supported) and the architecture decision records in [adr/](adr/)
 - `Pods/` (generated, not tracked): CocoaPods dependencies, Sparkle for updates and CocoaLumberjack for logging
 - [Jitouch.xcworkspace](../Jitouch.xcworkspace) and [Makefile](../Makefile): build entry points
 - [appdmg.json](../appdmg.json): DMG layout for `make dist`
