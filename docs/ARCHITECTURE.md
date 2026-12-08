@@ -4,7 +4,7 @@
 
 **Jitouch** is a native macOS app (Objective-C/Cocoa) that extends the built-in multi-touch support of MacBook trackpads, the Magic Mouse and the Magic Trackpad. Users map custom gestures, and characters drawn with a finger or the mouse, to actions such as switching tabs, closing windows or changing spaces, globally or per application. It is licensed GPL-3.0-or-later.
 
-Jitouch used to ship as a System Preferences pane with a separate helper app. It is now a single standalone app that lives in the menu bar: the gesture engine and the settings window run in one process. It currently targets macOS 10.13+; the move to macOS 13+ is planned.
+Jitouch used to ship as a System Preferences pane with a separate helper app. It is now a single standalone app that lives in the menu bar: the gesture engine and the settings window run in one process. It targets macOS 13+.
 
 ## Top-level layout
 

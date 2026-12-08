@@ -1,5 +1,5 @@
 # Jitouch
-![macOS 10.9+](https://img.shields.io/badge/macOS-10.9%2B-blue?logo=Apple)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue?logo=Apple)
 ![Apple Silicon ready](https://img.shields.io/badge/Apple%20Silicon-supported-blue?logo=Apple)
 [![License GPL3](https://img.shields.io/github/license/Crazor/jitouch?color=success)](LICENSE)
 [![CI](https://github.com/Crazor/Jitouch-project/actions/workflows/build.yml/badge.svg)](https://github.com/Crazor/Jitouch-project/actions/workflows/build.yml)
