@@ -1,0 +1,16 @@
+// Release build settings for the Application target.
+//
+// Release builds are signed ad-hoc by default. To install a release build
+// locally and keep its Accessibility permission across updates, sign with a
+// stable identity: Local.xcconfig (gitignored) applies here too.
+// See "Code signing for development" in README.md.
+
+PRODUCT_NAME = Jitouch
+PRODUCT_BUNDLE_IDENTIFIER = app.jitouch.Jitouch
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+
+#include? "Local.xcconfig"

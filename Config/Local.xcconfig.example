@@ -1,4 +1,4 @@
-// Local signing settings for Debug builds.
+// Local signing settings for Debug and Release builds.
 // Copy this file to Config/Local.xcconfig (gitignored) and pick ONE option.
 // See "Code signing for development" in README.md.
 

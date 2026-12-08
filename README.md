@@ -60,7 +60,7 @@ To build or modify Jitouch, please install the necessary prerequisites and then 
 
 ### Code signing for development
 
-Jitouch needs the Accessibility permission, and macOS ties that permission to the app's code signature. Without any setup, Debug builds are signed ad-hoc. An ad-hoc signature changes with every build, so macOS forgets the permission after each rebuild, and the gesture engine silently gets no events.
+Jitouch needs the Accessibility permission, and macOS ties that permission to the app's code signature. Without any setup, Debug and Release builds are signed ad-hoc. An ad-hoc signature changes with every build, so macOS forgets the permission after each rebuild, and the gesture engine silently gets no events.
 
 To keep the permission across builds, sign with a stable identity:
 
@@ -75,7 +75,7 @@ To keep the permission across builds, sign with a stable identity:
     cp Config/Local.xcconfig.example Config/Local.xcconfig
     ```
     Edit it and keep the option that matches your certificate.
-3. Build as usual (Xcode or `make build`), then grant Accessibility once. It survives rebuilds from now on. Check the signature with:
+3. Build as usual (Xcode, `make build` or `make release`), then grant Accessibility once. It survives rebuilds from now on. Check the signature with:
     ```bash
     codesign -dv "DerivedData/Build/Products/Debug/Jitouch Debug.app" 2>&1 | grep -E "Identifier|Authority"
     ```
